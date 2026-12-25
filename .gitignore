@@ -1,0 +1,15 @@
+node_modules/
+.env
+.env.*
+!.env.example
+
+auth/*.json
+
+test-results/
+playwright-report/
+allure-results/
+allure-report/
+blob-report/
+
+*.log
+.DS_Store

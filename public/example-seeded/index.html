@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Example Seeded Feature</title>
+  </head>
+  <body>
+    <h1>Example Seeded Feature</h1>
+    <p id="item-name">Loading...</p>
+    <script>
+      const id = new URLSearchParams(window.location.search).get('id');
+      const itemNameEl = document.getElementById('item-name');
+
+      if (!id) {
+        itemNameEl.textContent = 'Item not found';
+      } else {
+        fetch(`/api/seed-items/${id}`)
+          .then((res) => (res.ok ? res.json() : Promise.reject()))
+          .then((item) => {
+            itemNameEl.textContent = item.name;
+          })
+          .catch(() => {
+            itemNameEl.textContent = 'Item not found';
+          });
+      }
+    </script>
+  </body>
+</html>

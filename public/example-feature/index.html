@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Example Feature</title>
+  </head>
+  <body>
+    <h1>Example Feature</h1>
+    <button id="primary-action">Do Primary Action</button>
+    <p id="result" hidden>Action completed</p>
+    <script>
+      document.getElementById('primary-action').addEventListener('click', () => {
+        document.getElementById('result').hidden = false;
+      });
+    </script>
+  </body>
+</html>
